@@ -20,6 +20,7 @@ import {
   BookOpen,
   ExternalLink,
   UserPlus,
+  ChevronDown,
 } from "lucide-react";
 import {
   Dialog,
@@ -69,45 +70,73 @@ const NAV = [
   { href: "#proceso", label: "Proceso de Trabajo" },
 ];
 
-const APP_URL = "https://soluaprende.lovable.app/";
-const TUTORIAL_PDF_URL = "/Tutorial-Aula-Virtual-IA.pdf";
+type PortfolioApp = {
+  id: string;
+  name: string;
+  subtitle: string;
+  category: string;
+  url: string;
+  pdfUrl?: string;
+  summary: string;
+  highlights: string[];
+  steps: { step: string; title: string; summary: string }[];
+};
 
-const TUTORIAL_STEPS = [
+const PORTFOLIO_APPS: PortfolioApp[] = [
   {
-    step: "01/06",
-    title: "Crea tu cuenta y elige tu año",
+    id: "soluaprende",
+    name: "Soluaprende · Aula Virtual IA",
+    subtitle: "Aplicación web educativa con IA",
+    category: "Educación · IA",
+    url: "https://soluaprende.lovable.app/",
+    pdfUrl: "/Tutorial-Aula-Virtual-IA.pdf",
     summary:
-      "Abre la app, pulsa Ingresar y selecciona Crear cuenta (nombre, correo, contraseña de al menos 8 caracteres, materia y año de 1.º a 6.º) o continúa con Google/Lovable. Si aparece Revisa tu correo, confirma desde el enlace.",
-  },
-  {
-    step: "02/06",
-    title: "Explora tu aula y cambia de materia",
-    summary:
-      "Desde Mi aula puedes probar clases de muestra sin iniciar sesión, cambiar entre Matemática, Física y Química, ajustar el año escolar y revisar el objetivo y el recorrido antes de empezar.",
-  },
-  {
-    step: "03/06",
-    title: "Estudia en la pizarra, a tu ritmo",
-    summary:
-      "Controla reproducción/pausa, paso anterior/siguiente, velocidad de lectura, narración por voz, reinicio y pantalla completa. Con sesión iniciada usa Guardar progreso, Completar clase o Personalizar con IA.",
-  },
-  {
-    step: "04/06",
-    title: "Pregunta al profesor y adjunta ejercicios",
-    summary:
-      "Inicia sesión, entra a Asistente IA y abre Nueva conversación. Adjunta hasta 3 archivos (PDF, TXT, PNG, JPG o WEBP; máximo 10 MB en total) y pide explicaciones o resoluciones paso a paso.",
-  },
-  {
-    step: "05/06",
-    title: "Organiza tus temas y revisa tu progreso",
-    summary:
-      "En Cronograma sincroniza el programa oficial con Actualizar programa, filtra por Lapso 1, 2 o 3, cambia estados (Pendiente, En curso, Completado) y revisa tus clases guardadas en Mi progreso.",
-  },
-  {
-    step: "06/06",
-    title: "Programa oficial y ayuda rápida",
-    summary:
-      "Consulta Programa de estudio para ver el contenido disponible. Los administradores cargan y procesan el PDF oficial; cualquier usuario puede descargar la guía en PDF para leerla sin conexión.",
+      "Reúne un pizarrón interactivo por pasos, tutoría contextualizada por materia y año, resolución de ejercicios adjuntos y organización de cronograma por lapsos. Puedes explorar las clases de muestra sin ingresar; para guardar avance, consultar tu cronograma y conversar con el profesor, crea tu cuenta.",
+    highlights: [
+      "Pizarrón virtual paso a paso con voz y velocidad",
+      "Matemática, Física y Química (1.º a 6.º año)",
+      "Asistente IA con adjuntos (hasta 3 archivos / 10 MB)",
+      "Cronograma por lapsos y seguimiento de progreso",
+      "Programa oficial y guía descargable en PDF",
+    ],
+    steps: [
+      {
+        step: "01/06",
+        title: "Crea tu cuenta y elige tu año",
+        summary:
+          "Abre la app, pulsa Ingresar y selecciona Crear cuenta (nombre, correo, contraseña de al menos 8 caracteres, materia y año de 1.º a 6.º) o continúa con Google/Lovable. Si aparece Revisa tu correo, confirma desde el enlace.",
+      },
+      {
+        step: "02/06",
+        title: "Explora tu aula y cambia de materia",
+        summary:
+          "Desde Mi aula puedes probar clases de muestra sin iniciar sesión, cambiar entre Matemática, Física y Química, ajustar el año escolar y revisar el objetivo y el recorrido antes de empezar.",
+      },
+      {
+        step: "03/06",
+        title: "Estudia en la pizarra, a tu ritmo",
+        summary:
+          "Controla reproducción/pausa, paso anterior/siguiente, velocidad de lectura, narración por voz, reinicio y pantalla completa. Con sesión iniciada usa Guardar progreso, Completar clase o Personalizar con IA.",
+      },
+      {
+        step: "04/06",
+        title: "Pregunta al profesor y adjunta ejercicios",
+        summary:
+          "Inicia sesión, entra a Asistente IA y abre Nueva conversación. Adjunta hasta 3 archivos (PDF, TXT, PNG, JPG o WEBP; máximo 10 MB en total) y pide explicaciones o resoluciones paso a paso.",
+      },
+      {
+        step: "05/06",
+        title: "Organiza tus temas y revisa tu progreso",
+        summary:
+          "En Cronograma sincroniza el programa oficial con Actualizar programa, filtra por Lapso 1, 2 o 3, cambia estados (Pendiente, En curso, Completado) y revisa tus clases guardadas en Mi progreso.",
+      },
+      {
+        step: "06/06",
+        title: "Programa oficial y ayuda rápida",
+        summary:
+          "Consulta Programa de estudio para ver el contenido disponible. Los administradores cargan y procesan el PDF oficial; cualquier usuario puede descargar la guía en PDF para leerla sin conexión.",
+      },
+    ],
   },
 ];
 
@@ -116,16 +145,16 @@ const waBtn =
 
 function Index() {
   const [selected, setSelected] = useState<{ cat: Category; sub: Sub } | null>(null);
-  const [tutorialOpen, setTutorialOpen] = useState(false);
+  const [activeApp, setActiveApp] = useState<PortfolioApp | null>(null);
   const [quotePreset, setQuotePreset] = useState<{ cat: string; sub: string }>({ cat: "", sub: "" });
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground selection:bg-primary/20">
-      <Navbar />
+      <Navbar onSelectApp={setActiveApp} />
       <main>
         <Hero />
         <Catalog onOpen={setSelected} />
-        <Portfolio onOpenTutorial={() => setTutorialOpen(true)} />
+        <Portfolio onOpenApp={setActiveApp} />
         <Capabilities />
         <Process />
         <QuoteForm preset={quotePreset} />
@@ -159,12 +188,12 @@ function Index() {
         }}
       />
 
-      <TutorialDialog open={tutorialOpen} onClose={() => setTutorialOpen(false)} />
+      <AppDetailDialog app={activeApp} onClose={() => setActiveApp(null)} />
     </div>
   );
 }
 
-function Navbar() {
+function Navbar({ onSelectApp }: { onSelectApp: (app: PortfolioApp) => void }) {
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(true);
 
@@ -180,12 +209,23 @@ function Navbar() {
     };
   }, [open]);
 
+  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const appId = e.target.value;
+    if (!appId) return;
+    const found = PORTFOLIO_APPS.find((a) => a.id === appId);
+    if (found) {
+      onSelectApp(found);
+      setOpen(false);
+    }
+    e.target.value = "";
+  };
+
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <nav className="mx-auto flex h-15 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16">
         <Logo />
 
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-5 lg:flex">
           {NAV.map((n) => (
             <a
               key={n.href}
@@ -195,6 +235,26 @@ function Navbar() {
               {n.label}
             </a>
           ))}
+
+          {/* Selector de Apps disponibles */}
+          <div className="relative">
+            <select
+              defaultValue=""
+              onChange={handleSelectChange}
+              aria-label="Seleccionar aplicación disponible"
+              className="h-9 appearance-none rounded-xl border border-primary/40 bg-primary/10 pl-3 pr-8 text-sm font-medium text-foreground outline-hidden transition hover:border-primary focus:ring-2 focus:ring-ring"
+            >
+              <option value="" disabled>
+                Nuestras Apps…
+              </option>
+              {PORTFOLIO_APPS.map((app) => (
+                <option key={app.id} value={app.id}>
+                  {app.name}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-primary" />
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -235,6 +295,31 @@ function Navbar() {
               </a>
             ))}
           </div>
+
+          {/* Selector de Apps en móvil */}
+          <div className="mt-4">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Apps disponibles
+            </label>
+            <div className="relative">
+              <select
+                defaultValue=""
+                onChange={handleSelectChange}
+                className="min-h-11 w-full appearance-none rounded-xl border border-primary/40 bg-primary/10 pl-3.5 pr-9 text-base font-medium outline-hidden focus:ring-2 focus:ring-ring"
+              >
+                <option value="" disabled>
+                  Selecciona una app para ver qué hace…
+                </option>
+                {PORTFOLIO_APPS.map((app) => (
+                  <option key={app.id} value={app.id}>
+                    {app.name}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-primary" />
+            </div>
+          </div>
+
           <a href="#cotizar" onClick={() => setOpen(false)} className={`${waBtn} mt-4 w-full`}>
             <WhatsAppIcon /> Cotizar por WhatsApp
           </a>
@@ -419,138 +504,162 @@ function Catalog({ onOpen }: { onOpen: (s: { cat: Category; sub: Sub }) => void 
   );
 }
 
-function Portfolio({ onOpenTutorial }: { onOpenTutorial: () => void }) {
-  const highlights = [
-    "Pizarrón virtual paso a paso con voz y velocidad",
-    "Matemática, Física y Química (1.º a 6.º año)",
-    "Asistente IA con adjuntos (hasta 3 archivos / 10 MB)",
-    "Cronograma por lapsos y seguimiento de progreso",
-    "Programa oficial y guía descargable en PDF",
-  ];
-
+function Portfolio({ onOpenApp }: { onOpenApp: (app: PortfolioApp) => void }) {
   return (
     <section id="portafolio" className="mx-auto max-w-7xl px-4 py-14 sm:py-20">
       <div className="flex flex-col gap-2 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-            Portafolio · Proyecto destacado
+            Portafolio · Apps en producción
           </span>
           <h2 className="mt-1 font-display text-2xl font-bold sm:text-4xl">
-            Aula Virtual IA
+            Nuestras Aplicaciones
           </h2>
         </div>
-        <p className="text-sm text-muted-foreground">Aplicación web educativa con IA</p>
+        <p className="text-sm text-muted-foreground">Explora qué hace cada app y su tutorial</p>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-border bg-card p-5 sm:p-7">
-        <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr] lg:items-center">
-          <div>
-            <h3 className="font-display text-xl font-semibold sm:text-2xl">
-              Qué hace esta aplicación
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Reúne un pizarrón interactivo por pasos, tutoría contextualizada por materia y año,
-              resolución de ejercicios adjuntos y organización de cronograma por lapsos. Puedes
-              explorar las clases de muestra sin ingresar; para guardar avance, consultar tu
-              cronograma y conversar con el profesor, crea tu cuenta.
-            </p>
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              {highlights.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-border bg-background px-3 py-1 text-xs font-medium"
-                >
-                  {item}
+      <div className="mt-6 space-y-6">
+        {PORTFOLIO_APPS.map((app) => (
+          <div key={app.id} className="rounded-2xl border border-border bg-card p-5 sm:p-7">
+            <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr] lg:items-center">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+                  {app.category}
                 </span>
-              ))}
+                <h3 className="mt-1 font-display text-xl font-semibold sm:text-2xl">
+                  {app.name}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {app.summary}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {app.highlights.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-border bg-background px-3 py-1 text-xs font-medium"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:flex-col">
+                <button
+                  type="button"
+                  onClick={() => onOpenApp(app)}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition active:scale-[0.98] hover:brightness-110"
+                >
+                  <BookOpen className="size-4" /> Ver tutorial y detalles
+                </button>
+
+                <a
+                  href={app.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] hover:bg-secondary"
+                >
+                  Ir a la app <ExternalLink className="size-4" />
+                </a>
+
+                <a
+                  href={app.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={waBtn}
+                >
+                  <UserPlus className="size-4" /> Registrarse
+                </a>
+              </div>
             </div>
           </div>
-
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:flex-col">
-            <button
-              type="button"
-              onClick={onOpenTutorial}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition active:scale-[0.98] hover:brightness-110"
-            >
-              <BookOpen className="size-4" /> Ver tutorial
-            </button>
-
-            <a
-              href={APP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] hover:bg-secondary"
-            >
-              Ir a la app <ExternalLink className="size-4" />
-            </a>
-
-            <a
-              href={APP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className={waBtn}
-            >
-              <UserPlus className="size-4" /> Registrarse
-            </a>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );
 }
 
-function TutorialDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+function AppDetailDialog({
+  app,
+  onClose,
+}: {
+  app: PortfolioApp | null;
+  onClose: () => void;
+}) {
+  if (!app) return null;
+
   return (
-    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="w-[calc(100vw-1.5rem)] max-h-[88dvh] overflow-y-auto rounded-2xl p-5 sm:max-w-2xl sm:p-6">
         <DialogHeader className="text-left">
           <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-            Tutorial del sistema
+            {app.category} · {app.subtitle}
           </span>
           <DialogTitle className="font-display text-xl sm:text-2xl">
-            Cómo usar Aula Virtual IA
+            {app.name}
           </DialogTitle>
           <DialogDescription className="text-sm leading-relaxed">
-            Guía paso a paso basada en el manual del sistema. Para registrarte, abre la app y
-            selecciona <strong>Ingresar → Crear cuenta</strong>.
+            {app.summary}
           </DialogDescription>
         </DialogHeader>
 
-        <ol className="space-y-3">
-          {TUTORIAL_STEPS.map((item) => (
-            <li
-              key={item.step}
-              className="rounded-xl border border-border bg-secondary/40 p-3.5"
-            >
-              <div className="flex items-center gap-2 text-xs font-semibold">
-                <span className="font-mono text-primary">PASO {item.step}</span>
-                <span className="text-foreground">{item.title}</span>
-              </div>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                {item.summary}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <div>
+          <h4 className="mb-2 text-sm font-semibold">Qué incluye</h4>
+          <div className="flex flex-wrap gap-2">
+            {app.highlights.map((h) => (
+              <span
+                key={h}
+                className="rounded-full border border-border bg-secondary/40 px-3 py-1 text-xs font-medium"
+              >
+                {h}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h4 className="mb-2 text-sm font-semibold">
+            Tutorial rápido (para registrarte, entra a la app y pulsa Ingresar → Crear cuenta)
+          </h4>
+          <ol className="space-y-2.5">
+            {app.steps.map((item) => (
+              <li
+                key={item.step}
+                className="rounded-xl border border-border bg-secondary/40 p-3.5"
+              >
+                <div className="flex items-center gap-2 text-xs font-semibold">
+                  <span className="font-mono text-primary">PASO {item.step}</span>
+                  <span className="text-foreground">{item.title}</span>
+                </div>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {item.summary}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
 
         <div className="mt-2 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
           <a
-            href={APP_URL}
+            href={app.url}
             target="_blank"
             rel="noreferrer"
             className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:brightness-110"
           >
             Ir a la app y registrarme <ExternalLink className="size-4" />
           </a>
-          <a
-            href={TUTORIAL_PDF_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-4 py-2.5 text-sm font-medium transition hover:bg-secondary"
-          >
-            Descargar guía PDF
-          </a>
+          {app.pdfUrl && (
+            <a
+              href={app.pdfUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-4 py-2.5 text-sm font-medium transition hover:bg-secondary"
+            >
+              Descargar guía PDF
+            </a>
+          )}
         </div>
       </DialogContent>
     </Dialog>
@@ -896,3 +1005,4 @@ function QuoteForm({ preset }: { preset: { cat: string; sub: string } }) {
     </section>
   );
 }
+```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9]
