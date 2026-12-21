@@ -44,7 +44,7 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SOLUTORRES — Sistemas y aplicaciones a la medida" },
+      { title: "SOLUTORRES —- Sistemas y aplicaciones a la medida" },
       {
         name: "description",
         content:
