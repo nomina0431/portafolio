@@ -1005,4 +1005,3 @@ function QuoteForm({ preset }: { preset: { cat: string; sub: string } }) {
     </section>
   );
 }
-```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9]
