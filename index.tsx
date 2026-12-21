@@ -17,6 +17,9 @@ import {
   Code2,
   Rocket,
   LifeBuoy,
+  BookOpen,
+  ExternalLink,
+  UserPlus,
 } from "lucide-react";
 import {
   Dialog,
@@ -61,8 +64,51 @@ export const Route = createFileRoute("/")({
 const NAV = [
   { href: "#inicio", label: "Inicio" },
   { href: "#soluciones", label: "Categorías y Soluciones" },
+  { href: "#portafolio", label: "Portafolio" },
   { href: "#stack", label: "Arquitectura y Stack" },
   { href: "#proceso", label: "Proceso de Trabajo" },
+];
+
+const APP_URL = "https://soluaprende.lovable.app/";
+const TUTORIAL_PDF_URL = "/Tutorial-Aula-Virtual-IA.pdf";
+
+const TUTORIAL_STEPS = [
+  {
+    step: "01/06",
+    title: "Crea tu cuenta y elige tu año",
+    summary:
+      "Abre la app, pulsa Ingresar y selecciona Crear cuenta (nombre, correo, contraseña de al menos 8 caracteres, materia y año de 1.º a 6.º) o continúa con Google/Lovable. Si aparece Revisa tu correo, confirma desde el enlace.",
+  },
+  {
+    step: "02/06",
+    title: "Explora tu aula y cambia de materia",
+    summary:
+      "Desde Mi aula puedes probar clases de muestra sin iniciar sesión, cambiar entre Matemática, Física y Química, ajustar el año escolar y revisar el objetivo y el recorrido antes de empezar.",
+  },
+  {
+    step: "03/06",
+    title: "Estudia en la pizarra, a tu ritmo",
+    summary:
+      "Controla reproducción/pausa, paso anterior/siguiente, velocidad de lectura, narración por voz, reinicio y pantalla completa. Con sesión iniciada usa Guardar progreso, Completar clase o Personalizar con IA.",
+  },
+  {
+    step: "04/06",
+    title: "Pregunta al profesor y adjunta ejercicios",
+    summary:
+      "Inicia sesión, entra a Asistente IA y abre Nueva conversación. Adjunta hasta 3 archivos (PDF, TXT, PNG, JPG o WEBP; máximo 10 MB en total) y pide explicaciones o resoluciones paso a paso.",
+  },
+  {
+    step: "05/06",
+    title: "Organiza tus temas y revisa tu progreso",
+    summary:
+      "En Cronograma sincroniza el programa oficial con Actualizar programa, filtra por Lapso 1, 2 o 3, cambia estados (Pendiente, En curso, Completado) y revisa tus clases guardadas en Mi progreso.",
+  },
+  {
+    step: "06/06",
+    title: "Programa oficial y ayuda rápida",
+    summary:
+      "Consulta Programa de estudio para ver el contenido disponible. Los administradores cargan y procesan el PDF oficial; cualquier usuario puede descargar la guía en PDF para leerla sin conexión.",
+  },
 ];
 
 const waBtn =
@@ -70,6 +116,7 @@ const waBtn =
 
 function Index() {
   const [selected, setSelected] = useState<{ cat: Category; sub: Sub } | null>(null);
+  const [tutorialOpen, setTutorialOpen] = useState(false);
   const [quotePreset, setQuotePreset] = useState<{ cat: string; sub: string }>({ cat: "", sub: "" });
 
   return (
@@ -78,6 +125,7 @@ function Index() {
       <main>
         <Hero />
         <Catalog onOpen={setSelected} />
+        <Portfolio onOpenTutorial={() => setTutorialOpen(true)} />
         <Capabilities />
         <Process />
         <QuoteForm preset={quotePreset} />
@@ -110,6 +158,8 @@ function Index() {
           }, 120);
         }}
       />
+
+      <TutorialDialog open={tutorialOpen} onClose={() => setTutorialOpen(false)} />
     </div>
   );
 }
@@ -366,6 +416,144 @@ function Catalog({ onOpen }: { onOpen: (s: { cat: Category; sub: Sub }) => void 
         ))}
       </div>
     </section>
+  );
+}
+
+function Portfolio({ onOpenTutorial }: { onOpenTutorial: () => void }) {
+  const highlights = [
+    "Pizarrón virtual paso a paso con voz y velocidad",
+    "Matemática, Física y Química (1.º a 6.º año)",
+    "Asistente IA con adjuntos (hasta 3 archivos / 10 MB)",
+    "Cronograma por lapsos y seguimiento de progreso",
+    "Programa oficial y guía descargable en PDF",
+  ];
+
+  return (
+    <section id="portafolio" className="mx-auto max-w-7xl px-4 py-14 sm:py-20">
+      <div className="flex flex-col gap-2 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+            Portafolio · Proyecto destacado
+          </span>
+          <h2 className="mt-1 font-display text-2xl font-bold sm:text-4xl">
+            Aula Virtual IA
+          </h2>
+        </div>
+        <p className="text-sm text-muted-foreground">Aplicación web educativa con IA</p>
+      </div>
+
+      <div className="mt-6 rounded-2xl border border-border bg-card p-5 sm:p-7">
+        <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr] lg:items-center">
+          <div>
+            <h3 className="font-display text-xl font-semibold sm:text-2xl">
+              Qué hace esta aplicación
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Reúne un pizarrón interactivo por pasos, tutoría contextualizada por materia y año,
+              resolución de ejercicios adjuntos y organización de cronograma por lapsos. Puedes
+              explorar las clases de muestra sin ingresar; para guardar avance, consultar tu
+              cronograma y conversar con el profesor, crea tu cuenta.
+            </p>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {highlights.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-border bg-background px-3 py-1 text-xs font-medium"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:flex-col">
+            <button
+              type="button"
+              onClick={onOpenTutorial}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition active:scale-[0.98] hover:brightness-110"
+            >
+              <BookOpen className="size-4" /> Ver tutorial
+            </button>
+
+            <a
+              href={APP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] hover:bg-secondary"
+            >
+              Ir a la app <ExternalLink className="size-4" />
+            </a>
+
+            <a
+              href={APP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={waBtn}
+            >
+              <UserPlus className="size-4" /> Registrarse
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TutorialDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="w-[calc(100vw-1.5rem)] max-h-[88dvh] overflow-y-auto rounded-2xl p-5 sm:max-w-2xl sm:p-6">
+        <DialogHeader className="text-left">
+          <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+            Tutorial del sistema
+          </span>
+          <DialogTitle className="font-display text-xl sm:text-2xl">
+            Cómo usar Aula Virtual IA
+          </DialogTitle>
+          <DialogDescription className="text-sm leading-relaxed">
+            Guía paso a paso basada en el manual del sistema. Para registrarte, abre la app y
+            selecciona <strong>Ingresar → Crear cuenta</strong>.
+          </DialogDescription>
+        </DialogHeader>
+
+        <ol className="space-y-3">
+          {TUTORIAL_STEPS.map((item) => (
+            <li
+              key={item.step}
+              className="rounded-xl border border-border bg-secondary/40 p-3.5"
+            >
+              <div className="flex items-center gap-2 text-xs font-semibold">
+                <span className="font-mono text-primary">PASO {item.step}</span>
+                <span className="text-foreground">{item.title}</span>
+              </div>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                {item.summary}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-2 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+          <a
+            href={APP_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:brightness-110"
+          >
+            Ir a la app y registrarme <ExternalLink className="size-4" />
+          </a>
+          <a
+            href={TUTORIAL_PDF_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-4 py-2.5 text-sm font-medium transition hover:bg-secondary"
+          >
+            Descargar guía PDF
+          </a>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
